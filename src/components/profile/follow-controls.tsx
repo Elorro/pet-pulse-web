@@ -38,8 +38,14 @@ export function FollowControls({
       <Button disabled={pending} onClick={toggleFollow}>
         {pending ? "Updating…" : isFollowing ? "Unfollow" : "Follow"}
       </Button>
-      {error ? <p className="text-destructive text-sm" role="alert">{error}</p> : null}
-      {isFollowedBy ? <p className="text-muted-foreground text-sm">Follows you</p> : null}
+      {error ? (
+        <p className="text-destructive text-sm" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {isFollowedBy ? (
+        <p className="text-muted-foreground text-sm">Follows you</p>
+      ) : null}
     </div>
   );
 }

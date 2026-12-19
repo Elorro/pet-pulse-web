@@ -36,7 +36,9 @@ export default async function PublicProfilePage({ params }: ProfilePageProps) {
       params: { path: { username }, query: { limit: 20, offset: 0 } },
     }),
     api.GET("/api/v1/auth/me"),
-    api.GET("/api/v1/profiles/username/{username}", { params: { path: { username } } }),
+    api.GET("/api/v1/profiles/username/{username}", {
+      params: { path: { username } },
+    }),
   ]);
 
   const posts = postsResult.data;
@@ -66,9 +68,11 @@ export default async function PublicProfilePage({ params }: ProfilePageProps) {
     ownProfileResult.data?.username === username
       ? ownProfileResult.data
       : undefined;
-  const avatarUrl = profile?.photo_url ?? author?.photo_url ?? ownProfile?.photo_url;
+  const avatarUrl =
+    profile?.photo_url ?? author?.photo_url ?? ownProfile?.photo_url;
   const seed = profile?.id ?? author?.id ?? ownProfile?.id ?? username;
-  const fullName = profile?.full_name ?? author?.full_name ?? ownProfile?.full_name;
+  const fullName =
+    profile?.full_name ?? author?.full_name ?? ownProfile?.full_name;
   const profileId = profile?.id ?? author?.id ?? ownProfile?.id;
   const followStatus = profileId
     ? await api.GET("/api/v1/profiles/{profile_id}/follow-status", {
@@ -95,7 +99,11 @@ export default async function PublicProfilePage({ params }: ProfilePageProps) {
         </h1>
         <p className="text-muted-foreground mt-2">@{username}</p>
         {profileId && followStatus?.data && ownProfile?.id !== profileId ? (
-          <FollowControls profileId={profileId} following={followStatus.data.following} followedBy={followStatus.data.followed_by} />
+          <FollowControls
+            profileId={profileId}
+            following={followStatus.data.following}
+            followedBy={followStatus.data.followed_by}
+          />
         ) : null}
       </section>
 

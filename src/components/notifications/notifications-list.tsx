@@ -84,8 +84,18 @@ export function NotificationsList({
       {items.length ? (
         items.map((notification) => {
           const actor = notification.actor;
-          const Icon = notification.type === "like" ? Heart : notification.type === "follow" ? UserPlus : MessageCircle;
-          const destination = notification.type === "follow" ? `/${encodeURIComponent(actor.username)}` : notification.post ? `/post/${notification.post.id}` : "/notifications";
+          const Icon =
+            notification.type === "like"
+              ? Heart
+              : notification.type === "follow"
+                ? UserPlus
+                : MessageCircle;
+          const destination =
+            notification.type === "follow"
+              ? `/${encodeURIComponent(actor.username)}`
+              : notification.post
+                ? `/post/${notification.post.id}`
+                : "/notifications";
           return (
             <Card
               key={notification.id}
